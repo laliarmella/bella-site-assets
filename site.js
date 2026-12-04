@@ -506,5 +506,55 @@ function fit(){try{var fe=window.frameElement;if(!fe)return;var h=Math.ceil(host
  var p=fe.parentElement;for(var i=0;i<5&&p&&p!==fe.ownerDocument.body;i++){p.style.height='auto';p.style.maxHeight='none';p.style.overflow='visible';p.style.setProperty('width','100%','important');p.style.setProperty('max-width','100%','important');p=p.parentElement}}catch(e){}}
 if(window.ResizeObserver)new ResizeObserver(fit).observe(host);
 window.addEventListener('resize',fit);window.addEventListener('load',fit);setTimeout(fit,300);setTimeout(fit,1500);
+/* ---- Lead capture pop-up: 10% off first visit ---- */
+var LEAD_URL='';
+var LEAD_CODE='BELLA10';
+var LEAD_DELAY=10000;
+function bblLead(){try{
+if(!LEAD_URL)return;
+var P=window.parent,pd=P&&P.document;if(!pd||!pd.body||pd.getElementById('bbl-lead'))return;
+if(pd.querySelector('.add-section-button'))return;
+var h0='';try{h0=(window.top.location.hash||'').replace('#','')}catch(e){}
+if(LEGAL.indexOf(h0)>-1||h0==='legal')return;
+var K1='bblLeadDone',K2='bblLeadSeen';
+try{if(localStorage.getItem(K1))return;var t0=+localStorage.getItem(K2)||0;if(Date.now()-t0<7*864e5)return}catch(e){}
+var fs=d.getElementById('bbl-fonts');
+if(fs&&!pd.getElementById('bbl-fonts-p')){var f2=pd.createElement('style');f2.id='bbl-fonts-p';f2.textContent=fs.textContent;pd.head.appendChild(f2)}
+var css=pd.createElement('style');css.id='bbl-lead-css';
+css.textContent="#bbl-lead{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(43,44,24,.62);animation:bllfade .35s ease both}#bbl-lead *{box-sizing:border-box}#bbl-lead .bl-card{position:relative;width:100%;max-width:440px;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;background:#F6F0E8;border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.35);text-align:center}#bbl-lead .bl-img{height:170px;background:#D2C3AF url(https://cdn.jsdelivr.net/gh/laliarmella/bella-site-assets@main/svc/corrective.jpg) center 30%/cover no-repeat}#bbl-lead .bl-x{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(246,240,232,.94);color:#393A21;font-size:26px;line-height:1;cursor:pointer;font-family:Arial,sans-serif}#bbl-lead .bl-x:hover{background:#fff}#bbl-lead .bl-body{padding:26px 28px 24px}#bbl-lead .bl-eb{margin:0 0 10px;font-family:'Aloevera',sans-serif;font-weight:500;font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:#7A4C37}#bbl-lead h2{margin:0 0 12px;font-family:'Aloevera',sans-serif;font-weight:700;font-size:34px;line-height:1.08;color:#393A21}#bbl-lead .bl-sub{margin:0 0 18px;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:20px;line-height:1.3;color:#393A21}#bbl-lead input[type=email],#bbl-lead input[type=tel]{display:block;width:100%;height:52px;margin:0 0 12px;padding:0 16px;border:1.5px solid rgba(57,58,33,.4);border-radius:10px;background:#fff;color:#393A21;font-size:16px;font-family:Arial,sans-serif}#bbl-lead input:focus{outline:3px solid #7E938E;outline-offset:1px;border-color:#393A21}#bbl-lead .bl-hp{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0!important}#bbl-lead .bl-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border:0;border-radius:10px;background:#7A4C37;color:#fff;font-family:'Aloevera',sans-serif;font-weight:600;font-size:15px;letter-spacing:.04em;cursor:pointer;text-decoration:none}#bbl-lead .bl-btn:hover{background:#693F2D}#bbl-lead .bl-btn[disabled]{opacity:.7;cursor:default}#bbl-lead .bl-btn:focus-visible,#bbl-lead .bl-x:focus-visible,#bbl-lead .bl-link:focus-visible{outline:3px solid #7E938E;outline-offset:3px}#bbl-lead .bl-err{min-height:20px;margin:0 0 8px;font-family:Arial,sans-serif;font-size:14px;line-height:1.35;color:#9A3B2B}#bbl-lead .bl-fine{margin:14px 0 0;font-family:Arial,sans-serif;font-size:11.5px;line-height:1.45;color:#4d4e35}#bbl-lead .bl-fine a{text-decoration:underline;color:inherit}#bbl-lead .bl-code{display:inline-block;margin:4px 0 14px;padding:12px 28px;border:2px dashed #7A4C37;border-radius:12px;font-family:'Aloevera',sans-serif;font-weight:700;font-size:32px;letter-spacing:.14em;color:#7A4C37;background:#fff;user-select:all}#bbl-lead .bl-link{display:inline-block;margin-top:14px;background:none;border:0;border-bottom:1.5px solid #7A4C37;padding:0 0 2px;font-family:'Aloevera',sans-serif;font-weight:500;font-size:14px;color:#7A4C37;cursor:pointer}@keyframes bllfade{from{opacity:0}to{opacity:1}}@media (prefers-reduced-motion:reduce){#bbl-lead{animation:none}}@media (max-width:420px){#bbl-lead .bl-img{height:130px}#bbl-lead h2{font-size:30px}#bbl-lead .bl-body{padding:22px 20px 20px}}";
+pd.head.appendChild(css);
+var el=pd.createElement('div');el.id='bbl-lead';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-labelledby','bbl-lead-h');
+el.innerHTML='<div class="bl-card"><button type="button" class="bl-x" aria-label="Close">&times;</button><div class="bl-img" role="img" aria-label="A facial treatment at Bella Beauty Lounge"></div>'
++'<div class="bl-body" id="bl-form"><p class="bl-eb">Welcome to Bella</p><h2 id="bbl-lead-h">Save 10% on your first visit.</h2><p class="bl-sub">Join our list for first-visit savings, new treatments and the occasional gift.</p>'
++'<form novalidate><input id="bl-em" type="email" inputmode="email" autocomplete="email" placeholder="Email" aria-label="Email" required><input id="bl-ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="Mobile number (optional)" aria-label="Mobile number, optional"><input class="bl-hp" id="bl-co" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="bl-err" id="bl-err" role="alert"></p><button type="submit" class="bl-btn" id="bl-go">Get my 10%</button></form>'
++'<p class="bl-fine">By signing up, you agree to receive marketing emails from Bella Beauty Lounge, and marketing texts if you enter a mobile number. Consent is not a condition of purchase. Msg &amp; data rates may apply. Msg frequency varies. Reply STOP to opt out. Offer is for first-time clients on services. <a href="https://bellabeautylng.com/#privacy" target="_blank" rel="noopener">Privacy policy</a> &middot; <a href="https://bellabeautylng.com/#terms" target="_blank" rel="noopener">Terms</a></p></div>'
++'<div class="bl-body" id="bl-done" style="display:none"><p class="bl-eb">You\'re in</p><h2>Here\'s your 10%.</h2><p class="bl-sub">Enter this code when you book your first visit. Screenshot it so you have it handy.</p><div class="bl-code" id="bl-code"></div><button type="button" class="bl-btn" id="bl-book">Book your visit</button><button type="button" class="bl-link" id="bl-close2">Maybe later</button></div></div>';
+pd.body.appendChild(el);
+pd.getElementById('bl-code').textContent=LEAD_CODE;
+var prevOv=pd.body.style.overflow;pd.body.style.overflow='hidden';
+function $(i){return pd.getElementById(i)}
+function seen(){try{localStorage.setItem(K2,String(Date.now()))}catch(e){}}
+function close(){seen();pd.body.style.overflow=prevOv;pd.removeEventListener('keydown',key,true);if(el.parentNode)el.parentNode.removeChild(el);if(css.parentNode)css.parentNode.removeChild(css)}
+function key(ev){if(ev.key==='Escape'){close();return}if(ev.key!=='Tab')return;var q=el.querySelectorAll('button,input:not(.bl-hp),a[href]');var vis=[];for(var i=0;i<q.length;i++){if(q[i].offsetParent!==null)vis.push(q[i])}if(!vis.length)return;var first=vis[0],last=vis[vis.length-1],a=pd.activeElement;if(ev.shiftKey&&(a===first||!el.contains(a))){ev.preventDefault();last.focus()}else if(!ev.shiftKey&&(a===last||!el.contains(a))){ev.preventDefault();first.focus()}}
+pd.addEventListener('keydown',key,true);
+el.querySelector('.bl-x').addEventListener('click',close);
+el.addEventListener('mousedown',function(ev){if(ev.target===el)close()});
+$('bl-close2').addEventListener('click',close);
+$('bl-book').addEventListener('click',function(){bblNav('/book-now')});
+var form=el.querySelector('form'),err=$('bl-err'),go=$('bl-go');
+function done(){try{localStorage.setItem(K1,'1')}catch(e){}$('bl-form').style.display='none';$('bl-done').style.display='block';$('bl-book').focus()}
+form.addEventListener('submit',function(ev){ev.preventDefault();err.textContent='';
+var em=$('bl-em').value.trim(),ph=$('bl-ph').value.replace(/\D/g,'');
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){err.textContent='Please enter a valid email address.';$('bl-em').focus();return}
+if(ph&&!(ph.length===10||(ph.length===11&&ph.charAt(0)==='1'))){err.textContent='Please enter a 10-digit mobile number, or leave it blank.';$('bl-ph').focus();return}
+if($('bl-co').value){done();return}
+go.disabled=true;go.textContent='One moment…';
+var body=JSON.stringify({email:em,phone:ph,page:h0||'home',consent:'Marketing email/text disclosure shown',ts:new Date().toISOString()});
+var ok=false;try{fetch(LEAD_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:body,keepalive:true}).then(function(){done()},function(){go.disabled=false;go.textContent='Get my 10%';err.textContent='Something went wrong. Please try again, or call (239) 298-0661.'});ok=true}catch(e){}
+if(!ok){go.disabled=false;go.textContent='Get my 10%';err.textContent='Something went wrong. Please try again, or call (239) 298-0661.'}
+});
+setTimeout(function(){try{$('bl-em').focus()}catch(e){}},60);
+}catch(e){}}
+setTimeout(bblLead,LEAD_DELAY);
 render();
 })();
